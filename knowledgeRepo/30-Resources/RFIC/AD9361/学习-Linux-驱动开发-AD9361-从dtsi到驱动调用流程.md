@@ -1,6 +1,6 @@
 ---
 type: resource
-tags: [Linux, 嵌入式, 驱动开发, IIO, 设备树, AD9361, SPI, DMA]
+tags: [RFIC, Linux, 嵌入式, 驱动开发, IIO, 设备树, AD9361, SPI, DMA]
 created: 2026-09-10
 updated: 2026-09-10
 status: active
@@ -16,18 +16,18 @@ PlutoSDR 的 AD9361 不是“一个驱动干到底”，而是**控制面 + 数�
 
 ## 阅读基线
 
-| 文件 | 作用 |
-| --- | --- |
-| `arch/arm/boot/dts/zynq-pluto-sdr.dts` | Rev A 入口，`#include "zynq-pluto-sdr.dtsi"`，另加电流监测、LED、按键 |
-| `arch/arm/boot/dts/zynq-pluto-sdr.dtsi` | ad9361-phy / cf-ad9361-lpc / cf-ad9361-dds / 两路 AXI DMA 节点 + 全部 `adi,*` 初始化参数 |
-| `drivers/iio/adc/ad9361.c` | SPI 控制面驱动，9681 行；probe 在 9501，注册 IIO 在 9634 |
-| `drivers/iio/adc/ad9361_conv.c` | AD9361 ↔ cf_axi_adc 的适配层：channel 表、`post_setup`、converter 注册 |
-| `drivers/iio/adc/ad9361.h` / `ad9361_private.h` / `ad9361_regs.h` | 时钟枚举、平台数据结构、寄存器与 SPI 命令字定义 |
-| `drivers/iio/adc/cf_axi_adc_core.c` | AXI ADC 数据面 platform 驱动，probe 在 1061 |
-| `drivers/iio/adc/cf_axi_adc.h` | `axiadc_converter` / `axiadc_chip_info` 跨驱动接口 |
-| `drivers/dma/dma-axi-dmac.c` | AXI DMAC 的 dmaengine provider |
-| `drivers/iio/buffer/industrialio-buffer-dmaengine.c` | IIO buffer 与 dmaengine 的桥 |
-| `drivers/spi/spi.c`、`drivers/of/base.c`、`drivers/base/dd.c`、`drivers/base/platform.c` | 设备创建、总线匹配、probe 的内核机制 |
+| 文件                                                                                    | 作用                                                                            |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `arch/arm/boot/dts/zynq-pluto-sdr.dts`                                                | Rev A 入口，`#include "zynq-pluto-sdr.dtsi"`，另加电流监测、LED、按键                       |
+| `arch/arm/boot/dts/zynq-pluto-sdr.dtsi`                                               | ad9361-phy / cf-ad9361-lpc / cf-ad9361-dds / 两路 AXI DMA 节点 + 全部 `adi,*` 初始化参数 |
+| `drivers/iio/adc/ad9361.c`                                                            | SPI 控制面驱动，9681 行；probe 在 9501，注册 IIO 在 9634                                   |
+| `drivers/iio/adc/ad9361_conv.c`                                                       | AD9361 ↔ cf_axi_adc 的适配层：channel 表、`post_setup`、converter 注册                  |
+| `drivers/iio/adc/ad9361.h` / `ad9361_private.h` / `ad9361_regs.h`                     | 时钟枚举、平台数据结构、寄存器与 SPI 命令字定义                                                    |
+| `drivers/iio/adc/cf_axi_adc_core.c`                                                   | AXI ADC 数据面 platform 驱动，probe 在 1061                                          |
+| `drivers/iio/adc/cf_axi_adc.h`                                                        | `axiadc_converter` / `axiadc_chip_info` 跨驱动接口                                 |
+| `drivers/dma/dma-axi-dmac.c`                                                          | AXI DMAC 的 dmaengine provider                                                 |
+| `drivers/iio/buffer/industrialio-buffer-dmaengine.c`                                  | IIO buffer 与 dmaengine 的桥                                                     |
+| `drivers/spi/spi.c`、`drivers/of/base.c`、`drivers/base/dd.c`、`drivers/base/platform.c` | 设备创建、总线匹配、probe 的内核机制                                                         |
 
 ## 0 总览：两条主线一个握手
 
@@ -56,31 +56,31 @@ PlutoSDR 的 AD9361 不是“一个驱动干到底”，而是**控制面 + 数�
 
 位置：`zynq-pluto-sdr.dtsi:185` 起，挂在 `&spi0` 下。
 
-| 属性 | 作用 |
-| --- | --- |
-| `compatible = "adi,ad9363a"` | 决定 SPI 侧匹配到 `ad9361_id[]` 里的 `ad9363a`（见第 2.3 节） |
-| `reg = <0>` | SPI 片选号（CS0） |
-| `spi-cpha`、`spi-max-frequency = <10000000>` | SPI 时钟相位与最高 10 MHz（四种模式见 [[概念-SPI总线与四种模式]]），驱动 `ad9361_spi_check()` 会读实际 effective speed |
-| `clocks = <&ad9364_clkin 0>`、`clock-names = "ad9364_ext_refclk"` | 40 MHz 参考时钟（dtsi 顶部 `ad9364_clkin` 节点） |
-| `#clock-cells = <1>`、`clock-output-names = ...` | 该 SPI 设备同时是**时钟提供者**：驱动内部创建一整套时钟树，DDS 节点用 `<&adc0_ad9364 13>` 引用 |
-| `en_agc-gpios`、`reset-gpios` | 可选 GPIO：EN_AGC、硬复位 |
-| `adi,frequency-division-duplex-mode-enable` | FDD 模式；驱动据此选合成器表与 ENSM 状态 |
-| `adi,rx-rf-port-input-select` / `adi,tx-rf-port-input-select` | RF 端口选择（RXA/RXB/RXC 等） |
-| `adi,rf-rx-bandwidth-hz` / `adi,tx-attenuation-mdB` 等 | RF 带宽、TX 衰减、RX/TX 本振频率 |
-| `adi,rx-path-clock-frequencies` / `adi,tx-path-clock-frequencies` | 6 级时钟链频率（BBPLL→ADC/DAC→…→采样时钟），解析失败驱动直接返回 NULL/-EINVAL |
-| `adi,gc-rx1-mode`、`adi,mgc-*`、`adi,agc-*`、`adi,fagc-*` | 增益控制模式与参数（MGC / 慢速 AGC / 混合 AGC / 快速 AGC） |
-| `adi,rssi-*`、`adi,temp-sense-*`、`adi,aux-dac*` | RSSI、温度传感、辅助 DAC 初始化 |
+| 属性                                                                | 作用                                                                                       |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `compatible = "adi,ad9363a"`                                      | 决定 SPI 侧匹配到 `ad9361_id[]` 里的 `ad9363a`（见第 2.3 节）                                         |
+| `reg = <0>`                                                       | SPI 片选号（CS0）                                                                             |
+| `spi-cpha`、`spi-max-frequency = <10000000>`                       | SPI 时钟相位与最高 10 MHz（四种模式见 [[概念-SPI总线与四种模式]]），驱动 `ad9361_spi_check()` 会读实际 effective speed |
+| `clocks = <&ad9364_clkin 0>`、`clock-names = "ad9364_ext_refclk"`  | 40 MHz 参考时钟（dtsi 顶部 `ad9364_clkin` 节点）                                                   |
+| `#clock-cells = <1>`、`clock-output-names = ...`                   | 该 SPI 设备同时是**时钟提供者**：驱动内部创建一整套时钟树，DDS 节点用 `<&adc0_ad9364 13>` 引用                         |
+| `en_agc-gpios`、`reset-gpios`                                      | 可选 GPIO：EN_AGC、硬复位                                                                       |
+| `adi,frequency-division-duplex-mode-enable`                       | FDD 模式；驱动据此选合成器表与 ENSM 状态                                                                |
+| `adi,rx-rf-port-input-select` / `adi,tx-rf-port-input-select`     | RF 端口选择（RXA/RXB/RXC 等）                                                                   |
+| `adi,rf-rx-bandwidth-hz` / `adi,tx-attenuation-mdB` 等             | RF 带宽、TX 衰减、RX/TX 本振频率                                                                   |
+| `adi,rx-path-clock-frequencies` / `adi,tx-path-clock-frequencies` | 6 级时钟链频率（BBPLL→ADC/DAC→…→采样时钟），解析失败驱动直接返回 NULL/-EINVAL                                   |
+| `adi,gc-rx1-mode`、`adi,mgc-*`、`adi,agc-*`、`adi,fagc-*`            | 增益控制模式与参数（MGC / 慢速 AGC / 混合 AGC / 快速 AGC）                                                |
+| `adi,rssi-*`、`adi,temp-sense-*`、`adi,aux-dac*`                    | RSSI、温度传感、辅助 DAC 初始化                                                                     |
 
 ### 1.2 数据面节点
 
 位置：`zynq-pluto-sdr.dtsi:94` 的 `fpga_axi: fpga-axi@0`（`compatible = "simple-bus"`）下。
 
-| 节点 | compatible | 关键属性 | 谁消费 |
-| --- | --- | --- | --- |
-| `cf-ad9361-lpc@79020000` | `adi,axi-ad9361-6.00.a` | `dmas = <&rx_dma 0>`、`dma-names = "rx"`、`spibus-connected = <&adc0_ad9364>`、`adi,axi-decimation-core-available` | `cf_axi_adc_core.c` 的 `axiadc_probe` |
-| `cf-ad9361-dds-core-lpc@79024000` | `adi,axi-ad9364-dds-6.00.a` | `clocks = <&adc0_ad9364 13>`、`dmas = <&tx_dma 0>`、`dma-names = "tx"` | `cf_axi_dds.c` |
-| `rx_dma: dma@7c400000` | `adi,axi-dmac-1.00.a` | `interrupts = <0 57 ...>`；源 bus 32-bit type 2，目的 64-bit type 0 | `dma-axi-dmac.c` |
-| `tx_dma: dma@7c420000` | `adi,axi-dmac-1.00.a` | `interrupts = <0 56 ...>`；源 64-bit type 0，目的 32-bit type 2 | 同上 |
+| 节点                                | compatible                  | 关键属性                                                                                                            | 谁消费                                  |
+| --------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `cf-ad9361-lpc@79020000`          | `adi,axi-ad9361-6.00.a`     | `dmas = <&rx_dma 0>`、`dma-names = "rx"`、`spibus-connected = <&adc0_ad9364>`、`adi,axi-decimation-core-available` | `cf_axi_adc_core.c` 的 `axiadc_probe` |
+| `cf-ad9361-dds-core-lpc@79024000` | `adi,axi-ad9364-dds-6.00.a` | `clocks = <&adc0_ad9364 13>`、`dmas = <&tx_dma 0>`、`dma-names = "tx"`                                            | `cf_axi_dds.c`                       |
+| `rx_dma: dma@7c400000`            | `adi,axi-dmac-1.00.a`       | `interrupts = <0 57 ...>`；源 bus 32-bit type 2，目的 64-bit type 0                                                  | `dma-axi-dmac.c`                     |
+| `tx_dma: dma@7c420000`            | `adi,axi-dmac-1.00.a`       | `interrupts = <0 56 ...>`；源 64-bit type 0，目的 32-bit type 2                                                      | 同上                                   |
 
 三点要记住：
 

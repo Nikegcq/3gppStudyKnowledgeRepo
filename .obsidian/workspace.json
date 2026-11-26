@@ -4,52 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "8f13a41ab9300b30",
+        "id": "374962a61d9ada5f",
         "type": "tabs",
         "children": [
           {
-            "id": "f89ae17533ed244f",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "未命名 1.base",
-                "viewName": "表格"
-              },
-              "icon": "lucide-table",
-              "title": "未命名 1"
-            }
-          },
-          {
-            "id": "1c8bf3ae67a551a7",
+            "id": "a23bb71af699bd88",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407.md",
+                "file": "knowledgeRepo/面试题/Linux/Linux驱动加载与匹配-面试问答.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "二轮平衡车-STM32F407"
-            }
-          },
-          {
-            "id": "d803cb93e99496be",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "90-Attachments/3GPP规范/TS 38.212 v19.4.0.pdf.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "TS 38.212 v19.4.0.pdf"
+              "title": "Linux驱动加载与匹配-面试问答"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -83,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "adi",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -204,8 +176,8 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "git-view"
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           }
         ],
@@ -230,53 +202,55 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "1c8bf3ae67a551a7",
+  "active": "e4625a7ce9111ef3",
   "lastOpenFiles": [
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.svg",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407.md",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/JGB37-520-参数汇总.md",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/硬件连接图说明.md",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.png",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-尺寸与编码器接线.jpg",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-性能参数表.jpg",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-产品参数.jpg",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.excalidraw",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/STM32F407-DS8626-Rev12.pdf",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520",
-    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets",
-    "knowledgeRepo/10-Projects/计划-独立线-Linux通用内核机制.md",
-    "knowledgeRepo/30-Resources/RTOS/概念-STM32F407-FreeRTOS启动与内存布局.md",
-    "knowledgeRepo/30-Resources/RTOS/概念-ARM内核架构与FreeRTOS移植.md",
-    "knowledgeRepo/30-Resources/RTOS/学习-RTOS-面经八股汇总.md",
-    "knowledgeRepo/30-Resources/RTOS/仓库-FreeRTOS-Kernel.md",
-    "knowledgeRepo/30-Resources/RTOS/仓库-FreeRTOS-Kernel-核心层API与原理.md",
-    "knowledgeRepo/30-Resources/RTOS/仓库-FreeRTOS-Kernel-M4移植层解析.md",
-    "knowledgeRepo/30-Resources/RTOS/仓库-FreeRTOS-Kernel-FreeRTOSConfig配置详解.md",
-    "未命名 2.base",
-    "knowledgeRepo/30-Resources/FPGA/概念-Verilog-wire-reg-assign.md",
-    "knowledgeRepo/30-Resources/FPGA/概念-AXI-Stream握手与SystemVerilog.md",
-    "knowledgeRepo/30-Resources/FPGA/学习-Verilog-Top.v顶层语法精读.md",
-    "knowledgeRepo/30-Resources/FPGA/图-GAO_325T-工程结构与远程升级-drawio.md",
+    "knowledgeRepo/面试题/Linux/I2C驱动-面试问答.md",
+    "knowledgeRepo/10-Projects/已完成项目/6449/Drawing 2026-10-14 10.23.22.excalidraw.md",
+    "knowledgeRepo/10-Projects/已完成项目/6449/简历项目-6449-SP8-多载波功率均衡与O-RAN-Cplane.md",
+    "knowledgeRepo/10-Projects/计划-FPGA学习-GAO多卡采集工程.md",
+    "knowledgeRepo/10-Projects/项目-colotrum-BOM与副板接口清单.md",
     "knowledgeRepo/30-Resources/FPGA/图-GAO_325T-多卡采集系统框图.excalidraw",
     "knowledgeRepo/30-Resources/FPGA/仓库-GAO_325T-系统架构与数据通路.md",
     "knowledgeRepo/30-Resources/FPGA/仓库-GAO_325T-工程总览.md",
-    "knowledgeRepo/30-Resources/FPGA",
-    "knowledgeRepo/10-Projects/项目-colotrum-BOM与副板接口清单.md",
-    "knowledgeRepo/10-Projects/计划-FPGA学习-GAO多卡采集工程.md",
-    "90-Attachments/GAO_325T/远程升级.svg",
-    "90-Attachments/GAO_325T/远程升级.drawio",
-    "90-Attachments/GAO_325T/开发模块.svg",
-    "90-Attachments/GAO_325T/开发模块.drawio",
-    "90-Attachments/GAO_325T/new_struct.svg",
-    "90-Attachments/GAO_325T/new_struct.drawio",
-    "knowledgeRepo/10-Projects/期望未来做的项目/自研DAPLink主板.md",
-    "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/资源-ZCU670文档索引.md",
-    "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/简历-ZCU670项目.md",
-    "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/实践-ZCU670-Linux与RPU-AMP.md",
-    "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/概念-高端radio软件架构-Linux与RTOS分工.md",
+    "knowledgeRepo/30-Resources/MOC-C++与软件.md",
+    "knowledgeRepo/30-Resources/MOC-FPGA.md",
+    "knowledgeRepo/30-Resources/MOC-Linux.md",
+    "knowledgeRepo/30-Resources/MOC-O-RAN开源.md",
+    "knowledgeRepo/30-Resources/MOC-RTOS.md",
+    "knowledgeRepo/面试题/Linux/Linux驱动加载与匹配-面试问答.md",
+    "knowledgeRepo/面试题/C++/C++面试-语言基础与面向对象.md",
+    "knowledgeRepo/30-Resources/概念-锁相环PLL与VCO.md",
+    "knowledgeRepo/30-Resources/MOC-射频.md",
+    "knowledgeRepo/面试题/C++/C++面试-STL与模板.md",
+    "knowledgeRepo/面试题/C++/C++面试-static关键字详解.md",
+    "knowledgeRepo/面试题/C++/C++面试-虚函数实现举例详解.md",
+    "knowledgeRepo/面试题/C++/C++面试-现代C++特性.md",
+    "knowledgeRepo/面试题/C++/C++面试-内存管理与智能指针.md",
+    "knowledgeRepo/面试题/C++/C++面试-多线程与并发.md",
+    "knowledgeRepo/30-Resources/嵌入式Linux/概念-UIO-dev-mem-用户态MMIO访问.md",
+    "knowledgeRepo/10-Projects/已完成项目/6449/6449 sp8.md",
+    "knowledgeRepo/10-Projects/已完成项目/6449/Drawing 2026-10-12 14.57.33.excalidraw.md",
     "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/概念-ZynqMP-PS-APU与RPU.md",
-    "未命名.canvas",
+    "knowledgeRepo/30-Resources/嵌入式Linux/图-设备驱动框架-lab_chardev.excalidraw",
     "knowledgeRepo/30-Resources/嵌入式Linux/图-设备驱动框架-lab_chardev.svg",
-    "knowledgeRepo/90-Attachments/图-零中频接收机-IQ框图.png"
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.png",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.excalidraw",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/渲染-原理图-P4功率驱动.png",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/渲染-原理图-P2核心板.png",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/原理图四页.pdf",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/渲染-原理图-P1电源.png",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/扩展板-布局分区图.svg",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/核心板排针核对表.csv",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/扩展板-BOM.csv",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包/扩展板-连接表.csv",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/扩展板-嘉立创EDA设计包",
+    "knowledgeRepo/30-Resources/RFIC/AD9361/图-AD9361-TX-RX路径硬件模块.excalidraw",
+    "knowledgeRepo/90-Attachments/AD9361/AD9361_Datasheet_RevG.pdf",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.svg",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-性能参数表.jpg",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-尺寸与编码器接线.jpg",
+    "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/assets/JGB37-520/JGB37-520-产品参数.jpg",
+    "未命名.canvas",
+    "6449/未命名.canvas"
   ]
 }

@@ -17,17 +17,17 @@ FreeRTOS 官方**内核本体**仓库，只含内核，不含 demo 工程、板�
 
 ## 版本与状态
 
-| 项 | 值 |
-| --- | --- |
-| 远程地址 | https://github.com/FreeRTOS/FreeRTOS-Kernel |
-| 本地路径 | `/home/congqiang/work/repo/FreeRTOS-Kernel` |
-| 分支 | `main` |
-| HEAD | `7d6890e65`（Add ARM Cortex-M52 port support） |
-| 内核版本 | `V11.1.0+`（见 `include/task.h:56`） |
+| 项         | 值                                                           |
+| --------- | ----------------------------------------------------------- |
+| 远程地址      | https://github.com/FreeRTOS/FreeRTOS-Kernel                 |
+| 本地路径      | `/home/congqiang/work/repo/FreeRTOS-Kernel`                 |
+| 分支        | `main`                                                      |
+| HEAD      | `7d6890e65`（Add ARM Cortex-M52 port support）                |
+| 内核版本      | `V11.1.0+`（见 `include/task.h:56`）                           |
 | 核心 6 文件行数 | 16442（`tasks/queue/list/timers/event_groups/stream_buffer`） |
-| 移植文件数量 | `port.c` 142 份，`portmacro.h` 155 份 |
-| 内存管理 | `portable/MemMang/heap_1.c` ~ `heap_5.c` |
-| 状态 | ✓ 完整源码，可立即走读 |
+| 移植文件数量    | `port.c` 142 份，`portmacro.h` 155 份                          |
+| 内存管理      | `portable/MemMang/heap_1.c` ~ `heap_5.c`                    |
+| 状态        | ✓ 完整源码，可立即走读                                                |
 
 ## 三层结构 → 实际路径映射
 

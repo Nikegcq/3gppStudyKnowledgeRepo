@@ -2,7 +2,7 @@
 type: moc
 tags: [RF, 射频, 硬件]
 created: 2026-09-03
-updated: 2026-10-08
+updated: 2026-11-05
 status: active
 ---
 
@@ -13,6 +13,10 @@ status: active
 ## 进行中
 
 - 2026 Q4 双主线项目 · 主线 B（**RFIC 使用：控制面调参 → UG-570 → libiio 收数 → L1/O-RAN 映射**）：[[计划-2026Q4-双主线学习-O-DU-L1与嵌入式系统]]
+
+## RFIC 芯片
+
+- [[MOC-RFIC]]：**芯片家族入口**，一颗芯片一个子目录（当前已收录 AD9361：链路图 / dB 与码值 / 增益控制 / RSSI / 调试边界 / Linux 驱动）
 
 ## 收发信机链路
 

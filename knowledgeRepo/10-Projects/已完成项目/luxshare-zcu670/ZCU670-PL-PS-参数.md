@@ -27,34 +27,34 @@ ZCU670 板载 **XCZU67DR-2FSVE1156I**（Zynq UltraScale+ RFSoC **DFE** 系列）
 
 ## 2 PL（可编程逻辑）参数
 
-| 项目 | 参数 |
-| --- | --- |
-| System Logic Cells | 489 K |
-| DSP Slices | 1,872 |
-| 片上存储（Block RAM + UltraRAM） | 67.8 Mb |
-| GTY 收发器 | 8 路（最高 28.21 Gb/s） |
-| 100G Ethernet MAC/PCS（含 RS-FEC） | 1 |
-| 最大 I/O 引脚 | 158（器件系列表给 154） |
-| RF-ADC | 8× 14-bit 2.95 GSPS + 2× 14-bit 5.9 GSPS |
-| RF-DAC | 8× 14-bit 10 GSPS |
-| DFE 硬核 IP | 通道滤波器、DUC/DDC、混频器、CFR、复数均衡器、PQ、重采样器、DPD |
-| Low-PHY 硬核 IP | FFT/iFFT、PRACH |
-| SD-FEC | 0（无） |
-| PCIe | 无 Gen3x16 / Gen4x8 / CCIX |
+| 项目                              | 参数                                       |
+| ------------------------------- | ---------------------------------------- |
+| System Logic Cells              | 489 K                                    |
+| DSP Slices                      | 1,872                                    |
+| 片上存储（Block RAM + UltraRAM）      | 67.8 Mb                                  |
+| GTY 收发器                         | 8 路（最高 28.21 Gb/s）                       |
+| 100G Ethernet MAC/PCS（含 RS-FEC） | 1                                        |
+| 最大 I/O 引脚                       | 158（器件系列表给 154）                          |
+| RF-ADC                          | 8× 14-bit 2.95 GSPS + 2× 14-bit 5.9 GSPS |
+| RF-DAC                          | 8× 14-bit 10 GSPS                        |
+| DFE 硬核 IP                       | 通道滤波器、DUC/DDC、混频器、CFR、复数均衡器、PQ、重采样器、DPD  |
+| Low-PHY 硬核 IP                   | FFT/iFFT、PRACH                           |
+| SD-FEC                          | 0（无）                                     |
+| PCIe                            | 无 Gen3x16 / Gen4x8 / CCIX                |
 
 RF 采样链支持 1x/2x/3x/4x/5x/6x/8x/10x/12x/16x/20x/24x/40x 抽取与内插，最大射频输入频率 7.125 GHz；10 GSPS DAC 需联系 AMD 销售确认支持。
 
 ## 3 PS（处理系统）参数
 
-| 项目 | 参数 |
-| --- | --- |
-| 应用处理器（APU） | 四核 Arm Cortex-A53 MPCore，最高 1.33 GHz |
-| 实时处理器（RPU） | 双核 Arm Cortex-R5F MPCore，最高 533 MHz |
-| 片上存储器 | 256 KB OCM（带 ECC） |
-| 外部存储接口 | DDR4 / DDR3 / DDR3L / LPDDR4 / LPDDR3、Quad-SPI、NAND、eMMC |
-| 高速连接 | 4× PS-GTR、PCIe Gen1/2、SATA 3.1、DisplayPort 1.2a、USB 3.0、SGMII |
-| 通用连接 | 214 PS I/O、UART、CAN、USB 2.0、I2C、SPI、32-bit GPIO、RTC、看门狗、TTC |
-| GPU | 官方 DFE 器件规格表未列（带 GPU 的型号会单列 Mali-400 MP2） |
+| 项目         | 参数                                                            |
+| ---------- | ------------------------------------------------------------- |
+| 应用处理器（APU） | 四核 Arm Cortex-A53 MPCore，最高 1.33 GHz                          |
+| 实时处理器（RPU） | 双核 Arm Cortex-R5F MPCore，最高 533 MHz                           |
+| 片上存储器      | 256 KB OCM（带 ECC）                                             |
+| 外部存储接口     | DDR4 / DDR3 / DDR3L / LPDDR4 / LPDDR3、Quad-SPI、NAND、eMMC      |
+| 高速连接       | 4× PS-GTR、PCIe Gen1/2、SATA 3.1、DisplayPort 1.2a、USB 3.0、SGMII |
+| 通用连接       | 214 PS I/O、UART、CAN、USB 2.0、I2C、SPI、32-bit GPIO、RTC、看门狗、TTC   |
+| GPU        | 官方 DFE 器件规格表未列（带 GPU 的型号会单列 Mali-400 MP2）                     |
 
 ## 4 板级 PL / PS 接口（UG1532）
 

@@ -2,7 +2,7 @@
 type: moc
 tags: [Linux, 嵌入式, u-boot, 内核, 驱动开发, DMA, 学习路径]
 created: 2026-09-09
-updated: 2026-10-19
+updated: 2026-11-26
 status: active
 ---
 
@@ -22,6 +22,7 @@ status: active
 - 面试题总目录：[[面试题-目录]]
 - **启动 / U-Boot（面试题 1～22）**：[[Bootloader面试-问答]]（路径 `面试题/Linux/Bootloader/`）— BootROM、FSBL、Zynq 内存/bitstream、MicroBlaze、STM32/i.MX、DCD 等
 - **驱动 / 设备模型**：[[Linux驱动加载与匹配-面试问答]]（路径 `面试题/Linux/`）
+- **I2C 驱动与用户态封装**：[[I2C驱动-面试问答]]（路径 `面试题/Linux/`，第 1～16 题）
 - 学习路线：[[学习-Linux-学习路线]]
 - 其余 AD9361 / 阶段笔记见库内 Linux 学习条目
 
@@ -32,6 +33,7 @@ status: active
 ├── 面试题-目录.md
 ├── Linux/
 │   ├── Linux驱动加载与匹配-面试问答.md
+│   ├── I2C驱动-面试问答.md
 │   └── Bootloader/
 │       └── Bootloader面试-问答.md
 └── C++/
@@ -41,7 +43,8 @@ status: active
 ## 主题地图
 
 - **u-boot / Bootloader**：[[Bootloader面试-问答]]
-- **Linux 驱动模型**：[[Linux驱动加载与匹配-面试问答]]
+- **Linux 驱动模型**：[[Linux驱动加载与匹配-面试问答]] · [[I2C驱动-面试问答]]（总线分层、ioctl ABI、devm/container_of）
+- **用户态 I/O 与 MMIO**：[[概念-UIO-dev-mem-用户态MMIO访问]]（设备树、`generic-uio`、`uio_pdrv_genirq`、`/dev/uioN`、`/dev/mem`、`mmap`、并发访问）
 - **DMA / IIO / 中断**：见学习路线与阶段笔记
 - **嵌入式接口 / 通信**：[[概念-嵌入式总线-CAN-CANFD-RS485-SPI-I2C]]（CAN/CAN FD/RS485/SPI/I2C 对比） · [[概念-SPI总线与四种模式]] · [[概念-串口与以太网-通信与丢包对比]]
 

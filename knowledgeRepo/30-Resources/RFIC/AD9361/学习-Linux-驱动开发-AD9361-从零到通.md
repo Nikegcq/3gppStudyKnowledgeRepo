@@ -1,6 +1,6 @@
 ---
 type: resource
-tags: [Linux, 嵌入式, 驱动开发, AD9361, IIO, PlutoSDR, SPI, DMA, 教学]
+tags: [RFIC, Linux, 嵌入式, 驱动开发, AD9361, IIO, PlutoSDR, SPI, DMA, 教学]
 created: 2026-09-14
 updated: 2026-09-16
 last_session: 2026-09-16 增加 TX/RX 数据流 Excalidraw 图

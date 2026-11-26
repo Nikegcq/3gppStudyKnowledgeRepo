@@ -10,6 +10,11 @@ EXCLUDE_DIRS = {".git", ".obsidian", "scripts", "90-Attachments"}
 LINK_RE = re.compile(r"\[\[([^\[\]|#]+)(?:#[^\[\]|]*)?(?:\|[^\[\]]*)?\]\]")
 CODE_FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
+# 非笔记类目标（附件）：带这些扩展名的链接按文件查找，允许命中 90-Attachments
+ATTACHMENT_EXTS = {
+    ".pdf", ".h", ".c", ".excalidraw", ".svg", ".png", ".jpg", ".jpeg",
+    ".gif", ".canvas", ".docx", ".xlsx", ".csv", ".zip", ".bin", ".v",
+}
 
 
 def note_files():
@@ -25,6 +30,10 @@ def resolve(target: str):
     stem = target.strip()
     if stem.lower().endswith(".md"):
         stem = stem[:-3]
+    suffix = pathlib.PurePosixPath(stem).suffix.lower()
+    if suffix in ATTACHMENT_EXTS:
+        # 附件目标：按文件名在整库查找（含 90-Attachments），Obsidian 就是这么解析的
+        return [p for p in VAULT.rglob(stem) if p.is_file()]
     candidates = []
     for path in VAULT.rglob(f"{stem}.md"):
         parts = path.relative_to(VAULT).parts

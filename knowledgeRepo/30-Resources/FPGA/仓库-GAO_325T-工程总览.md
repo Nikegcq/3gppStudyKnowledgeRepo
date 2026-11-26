@@ -70,13 +70,13 @@ GAO_325T.srcs/
 
 ## 4. 五大子系统（速查）
 
-| 子系统 | 作用 | 主要文件 |
-| --- | --- | --- |
-| 控制面 | MB 读写 64 寄存器，配置触发/网络/主从 | `MB_Ctrl.bd`、`user_regs.v` |
-| 数据面 | ADC→滤波→触发→成包 | `data_process_top`、`src_data_process/*` |
-| 以太网 | 对上位机 UDP/ARP | `eth_top`、`src_eth/*` |
-| Aurora | 板间 64b/66b，多从卡汇聚 | `aurora_top`、`aurora_recv_mux` |
-| 时钟/同步 | LMK04828、主从时钟选择 | `LMK04828_*`、`user_gpio` |
+| 子系统    | 作用                      | 主要文件                                    |
+| ------ | ----------------------- | --------------------------------------- |
+| 控制面    | MB 读写 64 寄存器，配置触发/网络/主从 | `MB_Ctrl.bd`、`user_regs.v`              |
+| 数据面    | ADC→滤波→触发→成包            | `data_process_top`、`src_data_process/*` |
+| 以太网    | 对上位机 UDP/ARP            | `eth_top`、`src_eth/*`                   |
+| Aurora | 板间 64b/66b，多从卡汇聚        | `aurora_top`、`aurora_recv_mux`          |
+| 时钟/同步  | LMK04828、主从时钟选择         | `LMK04828_*`、`user_gpio`                |
 
 ## 5. 管脚规模（`pins.xdc`）
 
