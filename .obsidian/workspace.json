@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "knowledgeRepo/面试题/Linux/Linux驱动加载与匹配-面试问答.md",
+                "file": "knowledgeRepo/面试题/项目面试-rtthread_mb多卡采集卡.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Linux驱动加载与匹配-面试问答"
+              "title": "项目面试-rtthread_mb多卡采集卡"
             }
           }
         ]
@@ -202,13 +202,17 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "e4625a7ce9111ef3",
+  "active": "a23bb71af699bd88",
   "lastOpenFiles": [
+    "knowledgeRepo/10-Projects/计划-FPGA学习-GAO多卡采集工程.md",
+    "knowledgeRepo/面试题/项目面试-rtthread_mb多卡采集卡.md",
+    "knowledgeRepo/10-Projects/项目总结-rtthread_mb采集卡嵌入式软件.md",
+    "knowledgeRepo/10-Projects/对比-GAO工程RTThread驱动与Linux-ioctl.md",
+    "knowledgeRepo/10-Projects/项目-colotrum-BOM与副板接口清单.md",
+    "knowledgeRepo/面试题/Linux/Linux驱动加载与匹配-面试问答.md",
     "knowledgeRepo/面试题/Linux/I2C驱动-面试问答.md",
     "knowledgeRepo/10-Projects/已完成项目/6449/Drawing 2026-10-14 10.23.22.excalidraw.md",
     "knowledgeRepo/10-Projects/已完成项目/6449/简历项目-6449-SP8-多载波功率均衡与O-RAN-Cplane.md",
-    "knowledgeRepo/10-Projects/计划-FPGA学习-GAO多卡采集工程.md",
-    "knowledgeRepo/10-Projects/项目-colotrum-BOM与副板接口清单.md",
     "knowledgeRepo/30-Resources/FPGA/图-GAO_325T-多卡采集系统框图.excalidraw",
     "knowledgeRepo/30-Resources/FPGA/仓库-GAO_325T-系统架构与数据通路.md",
     "knowledgeRepo/30-Resources/FPGA/仓库-GAO_325T-工程总览.md",
@@ -217,7 +221,6 @@
     "knowledgeRepo/30-Resources/MOC-Linux.md",
     "knowledgeRepo/30-Resources/MOC-O-RAN开源.md",
     "knowledgeRepo/30-Resources/MOC-RTOS.md",
-    "knowledgeRepo/面试题/Linux/Linux驱动加载与匹配-面试问答.md",
     "knowledgeRepo/面试题/C++/C++面试-语言基础与面向对象.md",
     "knowledgeRepo/30-Resources/概念-锁相环PLL与VCO.md",
     "knowledgeRepo/30-Resources/MOC-射频.md",
@@ -228,9 +231,6 @@
     "knowledgeRepo/面试题/C++/C++面试-内存管理与智能指针.md",
     "knowledgeRepo/面试题/C++/C++面试-多线程与并发.md",
     "knowledgeRepo/30-Resources/嵌入式Linux/概念-UIO-dev-mem-用户态MMIO访问.md",
-    "knowledgeRepo/10-Projects/已完成项目/6449/6449 sp8.md",
-    "knowledgeRepo/10-Projects/已完成项目/6449/Drawing 2026-10-12 14.57.33.excalidraw.md",
-    "knowledgeRepo/10-Projects/已完成项目/luxshare-zcu670/概念-ZynqMP-PS-APU与RPU.md",
     "knowledgeRepo/30-Resources/嵌入式Linux/图-设备驱动框架-lab_chardev.excalidraw",
     "knowledgeRepo/30-Resources/嵌入式Linux/图-设备驱动框架-lab_chardev.svg",
     "knowledgeRepo/10-Projects/进行中项目/二轮平衡车/二轮平衡车-STM32F407-硬件连接.png",
